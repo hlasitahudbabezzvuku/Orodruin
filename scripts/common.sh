@@ -26,6 +26,11 @@ nvidia::nvidia ()
         xorg-x11-drv-nvidia-cuda
 
     akmods --force
+
+    if ! find /lib/modules -name 'nvidia*.ko*' | grep -q .; then
+        echo "nvidia kmod missing after akmods" >&2
+        exit 1
+    fi
 }
 
 main::clean ()
