@@ -1,16 +1,47 @@
 #!/bin/bash
 set -euo pipefail
 
-dnf -y install \
-  https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-rawhide.noarch.rpm \
-  https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-rawhide.noarch.rpm
+repo::fusion ()
+{
+    dnf -y install \
+        https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-rawhide.noarch.rpm \
+        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-rawhide.noarch.rpm
+}
 
-dnf -y install --nogpgcheck \
-  --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' \
-  terra-release terra-gpg-keys
+repo::terra ()
+{
+    dnf -y install \
+        --nogpgcheck \
+        --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' \
+        terra-release \
+        terra-gpg-keys
+}
 
-dnf -y install kernel-devel-matched akmod-nvidia xorg-x11-drv-nvidia-cuda
-akmods --force
+nvidia::nvidia ()
+{
+    dnf -y install \
+        kernel-devel-matched \
+        akmod-nvidia \
+        xorg-x11-drv-nvidia \
+        xorg-x11-drv-nvidia-cuda
 
-dnf -y autoremove
-dnf clean all
+    akmods --force
+}
+
+main::clean ()
+{
+    dnf -y autoremove
+    dnf clean all
+}
+
+main::main ()
+{
+    repo::fusion
+    repo::terra
+
+    nvidia::nvidia
+
+    main::clean
+}
+
+main::main
