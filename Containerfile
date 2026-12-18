@@ -23,11 +23,19 @@ RUN /scripts/20_sysimage.sh
 COPY scripts/30_install.sh /scripts/
 RUN /scripts/30_install.sh
 
-RUN systemctl enable systemd-networkd systemd-resolved systemd-timesyncd sshd \
-    && systemctl mask systemd-firstboot.service
+RUN systemctl enable \
+    systemd-networkd \
+    systemd-resolved \
+    systemd-timesyncd \
+    sshd \
+    orodruin-firstboot.service
 
+# Set machine-id to "uninitialized" so systemd treats the next boot as the
+# first boot, and pull the static systemd-firstboot service into sysinit.
 RUN echo "uninitialized" > /etc/machine-id \
-    && ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+    && mkdir -p /etc/systemd/system/sysinit.target.wants \
+    && ln -s /usr/lib/systemd/system/systemd-firstboot.service \
+        /etc/systemd/system/sysinit.target.wants/systemd-firstboot.service
 
 RUN printf '[Match]\nType=ether\n\n[Network]\nDHCP=yes\n' \
     > /usr/lib/systemd/network/20-wired.network

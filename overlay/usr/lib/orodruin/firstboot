@@ -1,0 +1,29 @@
+#!/bin/bash
+set -euo pipefail
+
+# Create the first regular user on first boot. An empty username marks the
+# setup as done so the prompt does not reappear; a failed creation leaves the
+# marker unwritten and the prompt returns on the next boot.
+
+marker=/var/lib/orodruin/firstboot-done
+mkdir -p "$(dirname "$marker")"
+
+read -rp "Create the first user (empty to skip) - username: " username
+
+if [[ -z $username ]]; then
+    touch "$marker"
+    exit 0
+fi
+
+[[ $username =~ ^[a-z_][a-z0-9_-]{0,30}$ ]] || {
+    echo "invalid username" >&2
+    exit 1
+}
+
+if ! id "$username" &>/dev/null; then
+    useradd -m -G wheel -s /bin/bash "$username"
+fi
+
+passwd "$username"
+
+touch "$marker"
