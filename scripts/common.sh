@@ -3,14 +3,16 @@ set -euo pipefail
 
 repo::fusion ()
 {
-    curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
-        -o /tmp/rpmfusion-free-release.rpm \
-        https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-rawhide.noarch.rpm \
-        -o /tmp/rpmfusion-nonfree-release.rpm \
-        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-rawhide.noarch.rpm
-
-    dnf -y install /tmp/rpmfusion-free-release.rpm /tmp/rpmfusion-nonfree-release.rpm
-    rm -f /tmp/rpmfusion-*.rpm
+    for attempt in 1 2 3; do
+        if dnf -y install \
+            https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-rawhide.noarch.rpm \
+            https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-rawhide.noarch.rpm; then
+            return 0
+        fi
+        echo "rpmfusion bootstrap failed (attempt ${attempt}/3), retrying in 30s" >&2
+        sleep 30
+    done
+    return 1
 }
 
 repo::terra ()
