@@ -27,15 +27,11 @@ RUN systemctl enable \
     systemd-networkd \
     systemd-resolved \
     systemd-timesyncd \
-    sshd \
-    orodruin-firstboot.service
+    sshd
 
-# Set machine-id to "uninitialized" so systemd treats the next boot as the
-# first boot, and pull the static systemd-firstboot service into sysinit.
-RUN echo "uninitialized" > /etc/machine-id \
-    && mkdir -p /etc/systemd/system/sysinit.target.wants \
-    && ln -s /usr/lib/systemd/system/systemd-firstboot.service \
-        /etc/systemd/system/sysinit.target.wants/systemd-firstboot.service
+# Leave machine-id "uninitialized" so systemd generates a unique ID per
+# machine on first boot.
+RUN echo "uninitialized" > /etc/machine-id
 
 RUN printf '[Match]\nType=ether\n\n[Network]\nDHCP=yes\n' \
     > /usr/lib/systemd/network/20-wired.network
