@@ -32,7 +32,7 @@ nvidia::nvidia ()
 
     akmods --force --kernels "$(ls /lib/modules)"
 
-    if ! find /lib/modules -name 'nvidia*.ko*' | grep -q .; then
+    if ! find /lib/modules -path '*/extra/nvidia/nvidia.ko*' | grep -q .; then
         echo "nvidia kmod missing after akmods" >&2
         exit 1
     fi
