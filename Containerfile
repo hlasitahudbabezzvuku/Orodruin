@@ -17,6 +17,8 @@ FROM base AS system
 
 COPY --from=builder /output /
 
+COPY overlay/ /
+
 COPY scripts/20_sysimage.sh /scripts/
 RUN /scripts/20_sysimage.sh
 
