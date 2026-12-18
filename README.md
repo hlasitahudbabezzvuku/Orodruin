@@ -11,10 +11,14 @@
 
 ## Variants
 
-| Image | Role |
-| --- | --- |
-| `ghcr.io/hlasitahudbabezzvuku/orodruin-anar` | Workstation with a Plasma desktop |
-| `ghcr.io/hlasitahudbabezzvuku/orodruin-isil` | Headless server with Cockpit and SSH |
+<div align="center">
+
+| Name | Image | Role |
+| :--- | :--- | :--- |
+| Anar | `ghcr.io/hlasitahudbabezzvuku/orodruin-anar` | Workstation with a Plasma desktop |
+| Isil | `ghcr.io/hlasitahudbabezzvuku/orodruin-isil` | Headless server with Cockpit and SSH |
+
+</div>
 
 Both are built from Fedora rawhide and published as `latest` and with the commit SHA.
 
