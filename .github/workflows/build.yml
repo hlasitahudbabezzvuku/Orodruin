@@ -1,7 +1,21 @@
 name: Build
+run-name: >-
+  ${{
+    github.event_name == 'workflow_dispatch' && format('Manual build {0}', github.sha) ||
+    github.event_name == 'push' && format('Push build {0}', github.sha) ||
+    format('Scheduled build {0}', github.sha)
+  }}
 
 on:
   workflow_dispatch:
+  push:
+    branches: [development]
+  schedule:
+    - cron: "0 0 * * *"
+
+concurrency:
+  group: build
+  cancel-in-progress: false
 
 permissions:
   contents: read
