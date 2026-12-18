@@ -21,7 +21,7 @@ nvidia::nvidia ()
 
     akmods --force --kernels "$(ls /lib/modules)"
 
-    kmods=(/lib/modules/*/extra/nvidia/nvidia.ko*)
+    declare -a kmods=(/lib/modules/*/extra/nvidia/nvidia.ko*)
     if (( ${#kmods[@]} == 0 )); then
         echo "nvidia kmod missing after akmods" >&2
         exit 1
