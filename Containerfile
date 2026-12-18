@@ -48,7 +48,11 @@ FROM system AS anar
 COPY scripts/80_anar.sh /scripts/
 RUN /scripts/80_anar.sh && rm -rf /scripts
 
+RUN bootc container lint --no-truncate
+
 FROM system AS isil
 
 COPY scripts/80_isil.sh /scripts/
 RUN /scripts/80_isil.sh && rm -rf /scripts
+
+RUN bootc container lint --no-truncate
