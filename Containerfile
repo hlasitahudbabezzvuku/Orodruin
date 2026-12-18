@@ -36,7 +36,7 @@ RUN --mount=type=tmpfs,dst=/tmp /scripts/50_initramfs.sh
 COPY scripts/60_sysroot.sh /scripts/
 RUN /scripts/60_sysroot.sh && rm -rf /scripts
 
-LABEL containers.bootc 1
+LABEL containers.bootc="1"
 
 RUN bootc container lint --no-truncate
 
