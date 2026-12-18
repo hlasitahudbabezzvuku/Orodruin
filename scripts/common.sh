@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+shopt -s nullglob
 
 repo::terra ()
 {
@@ -20,7 +21,8 @@ nvidia::nvidia ()
 
     akmods --force --kernels "$(ls /lib/modules)"
 
-    if ! find /lib/modules -path '*/extra/nvidia/nvidia.ko*' | grep -q .; then
+    kmods=(/lib/modules/*/extra/nvidia/nvidia.ko*)
+    if (( ${#kmods[@]} == 0 )); then
         echo "nvidia kmod missing after akmods" >&2
         exit 1
     fi
