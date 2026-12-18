@@ -22,7 +22,7 @@ Orodruin builds rolling-release Arch Linux images, managed with `bootc` so every
 
 </div>
 
-Both are built from Fedora rawhide and published as `latest` and with the commit SHA.
+Both are built from the Arch Linux repositories and published as `latest` and with the commit SHA.
 
 ## Install
 
@@ -44,7 +44,9 @@ podman run --rm --privileged --pid=host --ipc=host \
 
 `bootc` creates a standard GPT layout: an EFI system partition plus a root filesystem and installs the bootloader, so no manual partitioning is involved.
 
-- The entire target device is wiped, so check the device name twice.
-- The image ships without user accounts. To inject an SSH key for root, add `-v ./authorized_keys:/authorized_keys:ro` and pass `--root-ssh-authorized-keys /authorized_keys` to `bootc install to-disk`.
+> [!TIP]
+> Swap `orodruin-anar` for `orodruin-isil` for the server variant.
 
-Swap `orodruin-anar` for `orodruin-isil` for the server.
+- The entire target device is wiped, so check the device name twice.
+- On first boot the console asks for the keymap, locale, timezone, the root password and the first user.
+- For headless machines, inject a root SSH key instead: add `-v ./authorized_keys:/authorized_keys:ro` and pass `--root-ssh-authorized-keys /authorized_keys` to `bootc install to-disk`.
