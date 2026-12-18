@@ -11,7 +11,7 @@ repo::terra ()
         terra-gpg-keys
 }
 
-nvidia::nvidia ()
+nvidia::install ()
 {
     dnf -y install \
         kernel-devel-matched \
@@ -20,7 +20,10 @@ nvidia::nvidia ()
         xorg-x11-drv-nvidia-cuda
 
     akmods --force --kernels "$(ls /lib/modules)"
+}
 
+nvidia::check ()
+{
     declare -a kmods=(/lib/modules/*/extra/nvidia/nvidia.ko*)
     if (( ${#kmods[@]} == 0 )); then
         echo "nvidia kmod missing after akmods" >&2
@@ -40,7 +43,8 @@ main::main ()
 
     repo::terra
 
-    nvidia::nvidia
+    nvidia::install
+    nvidia::check
 
     main::clean
 }
