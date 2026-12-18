@@ -7,7 +7,9 @@
         <img src="https://img.shields.io/badge/NVIDIA-111f33?style=for-the-badge&logo=nvidia&logoColor=0f1824&labelColor=88aaff">
         <img src="https://img.shields.io/badge/ACTIONS-111f33?style=for-the-badge&logo=github&logoColor=0f1824&labelColor=88aaff">
     </div>
-</div>
+</div><br>
+
+Orodruin builds rolling-release Fedora images on top of the `rawhide` branches, managed with `bootc` so every update is a tested, atomic image swap with an automatic fallback to the previous image at boot.
 
 ## Variants
 
