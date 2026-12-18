@@ -26,7 +26,12 @@ Both are built from Fedora rawhide and published as `latest` and with the commit
 
 ## Install
 
-Installation runs the chosen image itself in a privileged container and writes it to a block device. Boot any Linux with `podman` and run:
+Installation runs the chosen image itself in a privileged container and writes it to a block device.
+
+> [!NOTE]
+> Any Fedora live image works. If `podman` is not present, `dnf install podman` covers it. The live session holds the pulled image in memory, so give the machine a few gigabytes of spare RAM.
+
+Then run:
 
 ```bash
 podman run --rm --privileged --pid=host --ipc=host \
@@ -36,6 +41,8 @@ podman run --rm --privileged --pid=host --ipc=host \
     ghcr.io/hlasitahudbabezzvuku/orodruin-anar:latest \
     bootc install to-disk --wipe /dev/sdX
 ```
+
+`bootc` creates a standard GPT layout: an EFI system partition plus a root filesystem and installs the bootloader, so no manual partitioning is involved.
 
 - The entire target device is wiped, so check the device name twice.
 - The image ships without user accounts. To inject an SSH key for root, add `-v ./authorized_keys:/authorized_keys:ro` and pass `--root-ssh-authorized-keys /authorized_keys` to `bootc install to-disk`.
