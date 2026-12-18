@@ -24,7 +24,7 @@ COPY scripts/30_install.sh /scripts/
 RUN /scripts/30_install.sh
 
 RUN systemctl enable \
-    systemd-networkd \
+    NetworkManager \
     systemd-resolved \
     systemd-timesyncd \
     sshd
@@ -32,9 +32,6 @@ RUN systemctl enable \
 # Leave machine-id "uninitialized" so systemd generates a unique ID per
 # machine on first boot.
 RUN echo "uninitialized" > /etc/machine-id
-
-RUN printf '[Match]\nType=ether\n\n[Network]\nDHCP=yes\n' \
-    > /usr/lib/systemd/network/20-wired.network
 
 COPY scripts/50_initramfs.sh /scripts/
 RUN --mount=type=tmpfs,dst=/tmp /scripts/50_initramfs.sh

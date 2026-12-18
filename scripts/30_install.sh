@@ -19,12 +19,14 @@ pacman -Sy --noconfirm \
     glib2 \
     linux \
     linux-firmware \
+    networkmanager \
     openssh \
     ostree \
     podman \
     polkit \
     shadow \
     skopeo \
+    wpa_supplicant \
     xfsprogs
 
 # Generate the default locale so systemd-firstboot offers it as a choice
