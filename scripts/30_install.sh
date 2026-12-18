@@ -22,9 +22,15 @@ pacman -Sy --noconfirm \
     openssh \
     ostree \
     podman \
+    polkit \
     shadow \
     skopeo \
     xfsprogs
+
+# Generate the default locale so systemd-firstboot offers it as a choice
+# and the system does not run with a missing locale.
+sed -i 's/^#en_US\.UTF-8/en_US.UTF-8/' /etc/locale.gen
+locale-gen
 
 rm -rf /usr/lib/sysimage/cache/pacman/pkg/* \
     /tmp/.X11-unix /tmp/.XIM-unix /tmp/.ICE-unix /tmp/.font-unix
