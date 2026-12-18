@@ -3,9 +3,14 @@ set -euo pipefail
 
 repo::fusion ()
 {
-    dnf -y install \
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
+        -o /tmp/rpmfusion-free-release.rpm \
         https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-rawhide.noarch.rpm \
+        -o /tmp/rpmfusion-nonfree-release.rpm \
         https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-rawhide.noarch.rpm
+
+    dnf -y install /tmp/rpmfusion-free-release.rpm /tmp/rpmfusion-nonfree-release.rpm
+    rm -f /tmp/rpmfusion-*.rpm
 }
 
 repo::terra ()
