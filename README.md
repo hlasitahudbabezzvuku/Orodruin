@@ -8,3 +8,16 @@
         <img src="https://img.shields.io/badge/ACTIONS-111f33?style=for-the-badge&logo=github&logoColor=0f1824&labelColor=88aaff">
     </div>
 </div>
+
+## Variants
+
+| Image | Role |
+| --- | --- |
+| `ghcr.io/hlasitahudbabezzvuku/orodruin-anar` | Workstation with a Plasma desktop |
+| `ghcr.io/hlasitahudbabezzvuku/orodruin-isil` | Headless server with Cockpit and SSH |
+
+Both are built from Fedora rawhide and published as `latest` and with the commit SHA.
+
+## NVIDIA
+
+All images ship the open NVIDIA kernel module, prebuilt at image build time against the kernel in the image, together with the userspace driver and CUDA libraries from RPM Fusion.
