@@ -1,5 +1,7 @@
 FROM quay.io/fedora/fedora-bootc:rawhide AS common
 
+COPY overlay/ /
+
 COPY scripts/common.sh /tmp/common.sh
 RUN /tmp/common.sh && rm /tmp/common.sh
 
