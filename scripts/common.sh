@@ -24,13 +24,14 @@ nvidia::install ()
 
 nvidia::check ()
 {
-    declare -a kmods=(/lib/modules/*/extra/nvidia/nvidia.ko*)
+    declare -ar kmods=( /lib/modules/*/extra/nvidia/nvidia.ko* )
     if (( ${#kmods[@]} == 0 )); then
         echo "nvidia kmod missing after akmods" >&2
         exit 1
     fi
 
-    if ! modinfo "${kmods[0]}" | grep -q "Dual MIT/GPL"; then
+    declare -r license=$( modinfo "${kmods[0]}" )
+    if [[ $license != *"Dual MIT/GPL"* ]]; then
         echo "nvidia kmod is not the open variant" >&2
         exit 1
     fi
