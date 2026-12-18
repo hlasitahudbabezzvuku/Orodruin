@@ -27,8 +27,8 @@ pacman -Syu --noconfirm \
     wpa_supplicant \
     xfsprogs
 
-# Generate the default locale so systemd-firstboot offers it as a choice
-# and the system does not run with a missing locale.
+# Generate the default locale so the system does not run with a missing
+# locale.
 sed -i 's/^#en_US\.UTF-8/en_US.UTF-8/' /etc/locale.gen
 locale-gen
 
