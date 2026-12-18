@@ -10,6 +10,10 @@ on:
   workflow_dispatch:
   push:
     branches: [development]
+    paths-ignore:
+      - "**.md"
+      - "LICENSE*"
+      - "COPYING*"
   schedule:
     - cron: "0 0 * * *"
 
