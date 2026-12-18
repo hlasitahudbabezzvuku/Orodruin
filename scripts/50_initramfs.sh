@@ -18,4 +18,11 @@ printf "systemdsystemconfdir=/etc/systemd/system\nsystemdsystemunitdir=/usr/lib/
 printf 'reproducible=yes\nhostonly=no\ncompress=zstd\nadd_dracutmodules+=" ostree bootc "\n' \
     > /usr/lib/dracut/dracut.conf.d/30-bootc-build.conf
 
-dracut --force "$(find /usr/lib/modules -maxdepth 1 -type d | tail -n 1)/initramfs.img"
+# dracut falls back to the running kernel (the build host's) when no kernel
+# version is given, which either fails or silently produces an initramfs with
+# modules for the wrong kernel on builders whose kernel differs from the
+# image's. Lint guarantees the image ships exactly one kernel, so take it
+# from /usr/lib/modules and pass it explicitly. DRACUT_NO_XATTR avoids
+# unreliable xattr setting inside container builds.
+kver=$(ls /usr/lib/modules)
+DRACUT_NO_XATTR=1 dracut --force "/usr/lib/modules/${kver}/initramfs.img" "$kver"
