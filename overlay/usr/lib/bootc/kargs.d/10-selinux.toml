@@ -1,0 +1,4 @@
+# Boot with SELinux disabled: the image ships no SELinux policy or
+# SELinux-enabled userspace, and deployments created by bootc apply this
+# argument on top of the kernel arguments inherited from the machine.
+kargs = ["selinux=0"]
