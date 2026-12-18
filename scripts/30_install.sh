@@ -5,9 +5,7 @@ set -euo pipefail
 # remove the build-time artifacts: the pacman package cache and log, and the
 # empty legacy X11 socket directories inherited from the base image.
 
-pacman -Syu --noconfirm
-
-pacman -Sy --noconfirm \
+pacman -Syu --noconfirm \
     base \
     btrfs-progs \
     bubblewrap \
