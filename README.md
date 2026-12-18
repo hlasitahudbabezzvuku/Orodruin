@@ -50,3 +50,27 @@ podman run --rm --privileged --pid=host --ipc=host \
 - The entire target device is wiped, so check the device name twice.
 - On first boot the console asks for the keymap, locale, timezone, the root password and the first user.
 - For headless machines, inject a root SSH key instead: add `-v ./authorized_keys:/authorized_keys:ro` and pass `--root-ssh-authorized-keys /authorized_keys` to `bootc install to-disk`.
+
+## Operation
+
+### Privileges
+
+Use `run0` to run commands as root; it is systemd's replacement for `sudo` and authorizes through polkit against your `wheel` membership:
+
+```bash
+run0 systemctl restart sshd
+```
+
+### Updates
+
+`bootc upgrade` fetches the newly published image and stages it; the running system is untouched until you reboot. Add `--apply` to reboot into it immediately. Updates are manual; the machine never upgrades on its own.
+
+```bash
+bootc status            # show the running and staged deployments
+bootc upgrade           # stage the next image
+bootc upgrade --apply   # stage and reboot into it
+```
+
+### Recovery
+
+If an update misbehaves, select the previous deployment in the boot menu, or run `bootc rollback` to make it the default again. Home directories under `/var/home` and changes in `/etc` are never touched by updates or rollbacks.
