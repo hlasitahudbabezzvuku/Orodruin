@@ -29,6 +29,11 @@ nvidia::check ()
         echo "nvidia kmod missing after akmods" >&2
         exit 1
     fi
+
+    if ! modinfo "${kmods[0]}" | grep -q "Dual MIT/GPL"; then
+        echo "nvidia kmod is not the open variant" >&2
+        exit 1
+    fi
 }
 
 main::clean ()
