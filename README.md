@@ -26,30 +26,17 @@ Both are built from the Arch Linux repositories and published as `latest` and wi
 
 ## Install
 
-Installation runs the chosen image itself in a privileged container and writes it to a block device.
-
-> [!NOTE]
-> Any Linux live image with `podman` works. The live session holds the pulled image in memory, so give the machine a few gigabytes of spare RAM.
-
-Run:
+Orodruin does not ship an installer. Install a Fedora ostree-based system - Kinoite for the example, and complete its setup wizard so the machine has a user. Then rebase it onto the chosen image:
 
 ```bash
-podman run --rm --privileged --pid=host --ipc=host \
-    -v /var/lib/containers:/var/lib/containers \
-    -v /dev:/dev \
-    --security-opt label=type:unconfined_t \
-    ghcr.io/hlasitahudbabezzvuku/orodruin-anar:latest \
-    bootc install to-disk --wipe /dev/sdX
+rpm-ostree rebase ostree-unverified-registry:ghcr.io/hlasitahudbabezzvuku/orodruin-anar:latest
+rpm-ostree kargs --append=selinux=0
+systemctl reboot
 ```
 
-`bootc` creates a standard GPT layout: an EFI system partition plus a root filesystem and installs the bootloader, so no manual partitioning is involved.
+The rebase replaces the operating system but keeps the user, locale, timezone and hostname configured during the Fedora installation. `selinux=0` disables SELinux, which Orodruin does not ship. The rebase pull is unsigned (`ostree-unverified-registry`).
 
-> [!TIP]
-> Swap `orodruin-anar` for `orodruin-isil` for the server variant.
-
-- The entire target device is wiped, so check the device name twice.
-- On first boot the console asks for the keymap, locale, timezone, the root password and the first user.
-- For headless machines, inject a root SSH key instead: add `-v ./authorized_keys:/authorized_keys:ro` and pass `--root-ssh-authorized-keys /authorized_keys` to `bootc install to-disk`.
+Swap `orodruin-anar` for `orodruin-isil` for the server. After the reboot the machine runs Orodruin and is updated with `bootc upgrade` (see Operation).
 
 ## Operation
 
