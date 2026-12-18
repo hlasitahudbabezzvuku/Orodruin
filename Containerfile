@@ -18,26 +18,8 @@ COPY --from=builder /output /
 COPY scripts/20_sysimage.sh /scripts/
 RUN /scripts/20_sysimage.sh
 
-RUN pacman -Syu --noconfirm
-
-RUN pacman -Sy --noconfirm \
-    base \
-    btrfs-progs \
-    bubblewrap \
-    dbus \
-    dbus-glib \
-    dosfstools \
-    dracut \
-    e2fsprogs \
-    glib2 \
-    linux \
-    linux-firmware \
-    openssh \
-    ostree \
-    podman \
-    shadow \
-    skopeo \
-    xfsprogs
+COPY scripts/30_install.sh /scripts/
+RUN /scripts/30_install.sh
 
 RUN systemctl enable systemd-networkd systemd-resolved systemd-timesyncd sshd \
     && systemctl mask systemd-firstboot.service
