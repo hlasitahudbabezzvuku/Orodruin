@@ -27,9 +27,14 @@ pacman -Syu --noconfirm \
     wpa_supplicant \
     xfsprogs
 
-# Generate the default locale so the system does not run with a missing
-# locale.
-sed -i 's/^#en_US\.UTF-8/en_US.UTF-8/' /etc/locale.gen
+# Reinstall glibc to extract the locale definitions the base image excludes
+# from package extraction.
+pacman -S --noconfirm glibc
+
+# Compile every UTF-8 locale: /etc/locale.conf carried over by the rebase can
+# name any of them, and /usr is read-only at runtime, so the image has to
+# already contain them.
+sed -Ei 's/^#([a-z]{2,3}_[^#]*UTF-8.*)$/\1/' /etc/locale.gen
 locale-gen
 
 rm -rf /usr/lib/sysimage/cache/pacman/pkg/* \
