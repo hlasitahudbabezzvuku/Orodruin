@@ -2,7 +2,7 @@ FROM docker.io/archlinux/archlinux:latest AS base
 
 FROM base AS builder
 
-RUN pacman -Syu --noconfirm make git rust go-md2man ostree pkgconf
+RUN pacman -Syu --noconfirm make git rust ostree pkgconf
 
 WORKDIR /src
 
