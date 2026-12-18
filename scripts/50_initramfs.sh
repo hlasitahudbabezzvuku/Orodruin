@@ -12,9 +12,6 @@ set -euo pipefail
 
 mkdir -p /usr/lib/dracut/dracut.conf.d
 
-printf "systemdsystemconfdir=/etc/systemd/system\nsystemdsystemunitdir=/usr/lib/systemd/system\n" \
-    > /usr/lib/dracut/dracut.conf.d/30-bootc-systemd.conf
-
 printf 'reproducible=yes\nhostonly=no\ncompress=zstd\nadd_dracutmodules+=" ostree bootc "\n' \
     > /usr/lib/dracut/dracut.conf.d/30-bootc-build.conf
 
