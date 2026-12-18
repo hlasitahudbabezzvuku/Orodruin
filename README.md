@@ -26,15 +26,14 @@ Both are built from the Arch Linux repositories and published as `latest` and wi
 
 ## Install
 
-Orodruin does not ship an installer. Install a Fedora ostree-based system - Kinoite for the example, and complete its setup wizard so the machine has a user. Then rebase it onto the chosen image:
+Orodruin does not ship an installer. Install a Fedora ostree-based system - Kinoite for the example, and complete its setup wizard so the machine has a user. `rpm-ostree` can only deploy images with an `rpm` database, so the switch runs through `bootc`, which ships with Fedora. Then switch the machine onto the chosen image:
 
 ```bash
-rpm-ostree rebase ostree-unverified-registry:ghcr.io/hlasitahudbabezzvuku/orodruin-anar:latest
-rpm-ostree kargs --append=selinux=0
+sudo bootc switch ghcr.io/hlasitahudbabezzvuku/orodruin-anar:latest
 systemctl reboot
 ```
 
-The rebase replaces the operating system but keeps the user, locale, timezone and hostname configured during the Fedora installation. `selinux=0` disables SELinux, which Orodruin does not ship. The rebase pull is unsigned (`ostree-unverified-registry`).
+The switch replaces the operating system but keeps the user, locale, timezone and hostname configured during the Fedora installation. Orodruin ships no SELinux, so the image carries a `selinux=0` kernel argument in `/usr/lib/bootc/kargs.d`, which `bootc` applies to every deployment it creates. The switch pull is not verified against a signature policy.
 
 Swap `orodruin-anar` for `orodruin-isil` for the server. After the reboot the machine runs Orodruin and is updated with `bootc upgrade` (see Operation).
 
