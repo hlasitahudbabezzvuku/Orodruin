@@ -1,0 +1,4 @@
+# The presence of this file marks the image as a composefs-backend image:
+# bootc install deploys it with the composefs storage backend, and bootc
+# root setup mounts the root from the composefs image in the initramfs.
+# All options take their documented defaults.

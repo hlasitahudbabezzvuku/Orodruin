@@ -1,18 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
-# Generate the initramfs with the ostree and bootc dracut modules so it can
-# mount the container-based deployment; mkinitcpio cannot.
-#
-# Deployments created by rpm-ostree rebase carry no composefs kernel argument,
-# so they boot through ostree-prepare-root.service from the ostree module;
-# deployments created by bootc upgrade carry a composefs.digest argument and
-# boot through bootc-root-setup.service from the bootc module. Both are
-# required for the image to boot and keep booting across upgrades.
+# Generate the initramfs with the bootc dracut module so it can mount the
+# composefs deployment; mkinitcpio cannot. Deployments carry a composefs
+# kernel argument and boot through bootc-root-setup.service from the module.
 
 mkdir -p /usr/lib/dracut/dracut.conf.d
 
-printf 'reproducible=yes\nhostonly=no\ncompress=zstd\nadd_dracutmodules+=" ostree bootc "\n' \
+printf 'reproducible=yes\nhostonly=no\ncompress=zstd\nadd_dracutmodules+=" bootc "\n' \
     > /usr/lib/dracut/dracut.conf.d/30-bootc-build.conf
 
 # dracut falls back to the running kernel (the build host's) when no kernel
