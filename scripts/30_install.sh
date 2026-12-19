@@ -4,6 +4,9 @@ set -euo pipefail
 # Upgrade the base system and install the packages every image needs, then
 # remove the build-time artifacts: the pacman package cache and log, and the
 # empty legacy X11 socket directories inherited from the base image.
+#
+# The ostree package stays although nothing invokes ostree: the bootc binary
+# links libostree at runtime.
 
 pacman -Syu --noconfirm \
     base \

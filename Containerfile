@@ -9,7 +9,8 @@ WORKDIR /src
 RUN git clone --depth 1 --branch v1.17.6 https://github.com/bootc-dev/bootc.git . \
     # No default features: the selinux feature links libselinux, which
     # Arch userspace does not ship. install-to-disk stays enabled: the
-    # image's own bootc is the installer for fresh machines.
+    # image's own bootc is the installer for fresh machines. The ostree
+    # package below is required to build: bootc links libostree.
     && CARGO_PROFILE_RELEASE_DEBUG=false make bin \
         CARGO_OPTIONS="--no-default-features --features install-to-disk" \
         install DESTDIR=/output DISABLE_DOCS=1
