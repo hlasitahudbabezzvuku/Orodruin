@@ -71,17 +71,7 @@ bootc upgrade --apply   # stage and reboot into it
 
 ### Deployments
 
-Every update is added as a new deployment, and older ones are removed automatically to make room. `bootc status` shows the running and staged deployments; `ostree admin status` lists every deployment kept on disk, with the booted one marked by `*`.
-
-A deployment can be pinned so the automatic cleanup skips it - for example to keep a known-good image before trying an update. The index is the position in the `ostree admin status` list, starting at zero:
-
-```bash
-ostree admin status            # list the deployments and their indexes
-ostree admin pin 1             # keep the deployment at index 1
-ostree admin pin --unpin 1     # make it eligible for cleanup again
-```
-
-Instead of an index, `pin` also accepts `booted`, `pending` or `rollback`.
+Every update is added as a new deployment, and older ones are removed automatically to make room; the previous deployment is kept as the rollback target (see Recovery). `bootc status` shows the running and staged deployments.
 
 ### Recovery
 
