@@ -26,7 +26,32 @@ Both are built from the Arch Linux repositories and published as `latest` and wi
 
 ## Install
 
-Orodruin does not ship an installer. Install a Fedora ostree-based system - Kinoite for the example, and complete its setup wizard so the machine has a user. `rpm-ostree` can only deploy images with an `rpm` database, so the switch runs through `bootc`, which ships with Fedora. Then switch the machine onto the chosen image:
+Orodruin does not ship a graphical installer; installation runs the image's own `bootc`. Two paths exist: installing a blank machine, or converting a running Fedora ostree system.
+
+### Fresh machine
+
+`bootc install to-disk` wipes the target device, so back up anything to keep first. Boot a Linux live image with `podman` - a Fedora live USB works - and run the installer from Orodruin itself:
+
+```bash
+sudo podman run \
+    --rm --privileged --pid=host --ipc=host \
+    -v /var/lib/containers:/var/lib/containers \
+    -v /dev:/dev \
+    --security-opt label=type:unconfined_t \
+    ghcr.io/hlasitahudbabezzvuku/orodruin-anar:latest \
+    bootc install to-disk /dev/<disk>
+```
+
+The first boot asks for the root password, locale, timezone and hostname; every later boot skips it. Create your user and restore any backed-up data into `/var/home`:
+
+```bash
+useradd -m -G wheel <name>
+passwd <name>
+```
+
+### Converting a running Fedora system
+
+Install a Fedora ostree-based system - Kinoite for the example, and complete its setup wizard so the machine has a user. `rpm-ostree` can only deploy images with an `rpm` database, so the switch runs through `bootc`, which ships with Fedora. Then switch the machine onto the chosen image:
 
 ```bash
 sudo bootc switch ghcr.io/hlasitahudbabezzvuku/orodruin-anar:latest
