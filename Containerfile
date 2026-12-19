@@ -26,10 +26,15 @@ RUN /scripts/20_sysimage.sh
 COPY scripts/30_install.sh /scripts/
 RUN /scripts/30_install.sh
 
+# systemd-firstboot runs only while the machine-id is still uninitialized,
+# asking for the root password, locale, timezone and hostname on the console
+# of the first boot. Converted machines carry an initialized machine-id from
+# the Fedora installation and skip it.
 RUN systemctl enable \
     NetworkManager \
     systemd-resolved \
     systemd-timesyncd \
+    systemd-firstboot \
     sshd
 
 # Leave machine-id "uninitialized" so systemd generates a unique ID per
